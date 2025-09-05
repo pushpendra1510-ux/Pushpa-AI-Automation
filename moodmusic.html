@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mood Music</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; text-align: center; }
+    button { margin: 10px; padding: 10px 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h2>🎧 Music Based on Your Mood</h2>
+  <button onclick="suggest('happy')">Happy 😊</button>
+  <button onclick="suggest('sad')">Sad 😢</button>
+  <button onclick="suggest('motivated')">Motivated 💪</button>
+  <p id="link"></p>
+
+  <script>
+    function suggest(mood) {
+      const links = {
+        happy: "https://open.spotify.com/playlist/37i9dQZF1DXdPec7aLTmlC",
+        sad: "https://open.spotify.com/playlist/37i9dQZF1DX7qK8ma5wgG1",
+        motivated: "https://open.spotify.com/playlist/37i9dQZF1DX4fpCWaHOned"
+      };
+      document.getElementById("link").innerHTML =
+        `🎶 Here's a playlist for you:<br><a href="${links[mood]}" target="_blank">${links[mood]}</a>`;
+    }
+  </script>
+</body>
+</html>

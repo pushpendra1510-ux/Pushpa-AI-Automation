@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age Calculator</title>
+</head>
+<body>
+  <h2>Age Calculator</h2>
+  <input type="date" id="birthDate">
+  <button onclick="calculateAge()">Calculate Age</button>
+  <p id="ageResult"></p>
+
+  <script>
+    function calculateAge() {
+      const birth = new Date(document.getElementById('birthDate').value);
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      if (today < new Date(today.getFullYear(), birth.getMonth(), birth.getDate())) age--;
+      document.getElementById('ageResult').innerText = `You are ${age} years old.`;
+    }
+  </script>
+</body>
+</html>

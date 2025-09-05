@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Internet Status</title>
+</head>
+<body>
+  <h2>Internet Status</h2>
+  <p id="netStatus"></p>
+
+  <script>
+    function updateStatus() {
+      const status = navigator.onLine ? \"🟢 Online\" : \"🔴 Offline\";
+      document.getElementById('netStatus').textContent = status;
+    }
+    window.addEventListener('online', updateStatus);
+    window.addEventListener('offline', updateStatus);
+    updateStatus();
+  </script>
+</body>
+</html>

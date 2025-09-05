@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Goal Countdown</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; text-align: center; }
+    input { padding: 10px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <h2>📅 Countdown to Your Goal</h2>
+  <input type="date" id="goalDate">
+  <div id="result"></div>
+
+  <script>
+    document.getElementById("goalDate").addEventListener("change", () => {
+      const today = new Date();
+      const goal = new Date(document.getElementById("goalDate").value);
+      const diff = Math.ceil((goal - today) / (1000 * 60 * 60 * 24));
+      document.getElementById("result").innerText = diff > 0
+        ? `🎯 ${diff} days left to reach your goal!`
+        : "✅ Goal date passed or is today!";
+    });
+  </script>
+</body>
+</html>

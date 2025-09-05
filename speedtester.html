@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Speed Tester</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f7fa;
+      padding: 40px;
+      color: #333;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    #quote {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #555;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      font-size: 16px;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 25px;
+      font-size: 16px;
+      background: #e0f7fa;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>⌨️ Typing Speed Tester</h2>
+    <div id="quote">
+      “Practice makes perfect, keep pushing your limits.”
+    </div>
+    <textarea id="typingBox" placeholder="Start typing here..." disabled></textarea>
+    <br>
+    <button onclick="startTest()" id="startBtn">Start Test</button>
+    <div class="result" id="resultBox" style="display: none;"></div>
+  </div>
+
+  <script>
+    const quote = document.getElementById("quote").innerText;
+    const typingBox = document.getElementById("typingBox");
+    const resultBox = document.getElementById("resultBox");
+    const startBtn = document.getElementById("startBtn");
+
+    let startTime, endTime;
+
+    function startTest() {
+      typingBox.value = "";
+      typingBox.disabled = false;
+      typingBox.focus();
+      resultBox.style.display = "none";
+      startBtn.disabled = true;
+      startTime = new Date().getTime();
+
+      typingBox.addEventListener("input", endTestHandler);
+    }
+
+    function endTestHandler() {
+      const typedText = typingBox.value;
+      if (typedText.trim().length >= quote.trim().length) {
+        endTime = new Date().getTime();
+        const timeTaken = ((endTime - startTime) / 1000).toFixed(2); // in seconds
+        const typedWords = typedText.trim().split(/\s+/).length;
+        const wpm = ((typedWords / timeTaken) * 60).toFixed(2);
+
+        // Accuracy
+        let correct = 0;
+        for (let i = 0; i < typedText.length; i++) {
+          if (typedText[i] === quote[i]) correct++;
+        }
+        const accuracy = ((correct / quote.length) * 100).toFixed(2);
+
+        resultBox.innerHTML = `
+          ⏱️ <b>Time Taken:</b> ${timeTaken} seconds<br>
+          💬 <b>Words Typed:</b> ${typedWords}<br>
+          ⚡ <b>Typing Speed:</b> ${wpm} WPM<br>
+          ✅ <b>Accuracy:</b> ${accuracy}%
+        `;
+        resultBox.style.display = "block";
+        typingBox.disabled = true;
+        startBtn.disabled = false;
+        typingBox.removeEventListener("input", endTestHandler);
+      }
+    }
+  </script>
+</body>
+</html>

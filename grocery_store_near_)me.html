@@ -1,0 +1,35 @@
+<head>
+  <title>Find Grocery Stores</title>
+</head>
+<body>
+
+<h2>Find Nearby Grocery Stores</h2>
+<button onclick="findStores()">Show Grocery Stores Near Me</button>
+<p id="msg">Click the button to see stores.</p>
+
+<script>
+function findStores() {
+  let msg = document.getElementById("msg");
+
+  if (navigator.geolocation) {
+    msg.innerText = "Getting your location...";
+
+    navigator.geolocation.getCurrentPosition(function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      msg.innerText = "Opening Google Maps...";
+      let url = `https://www.google.com/maps/search/grocery+store/@${lat},${lon},15z`;
+      window.open(url);
+    }, function() {
+      msg.innerText = "Could not get location.";
+    });
+
+  } else {
+    msg.innerText = "Your browser does not support location.";
+  }
+}
+</script>
+
+</body>
+

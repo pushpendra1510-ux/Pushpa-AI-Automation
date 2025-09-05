@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unit Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    select, input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    .box {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Unit Converter</h2>
+    <input type="number" id="inputValue" placeholder="Enter value" />
+    <select id="unitType">
+      <option value="km-miles">Kilometers to Miles</option>
+      <option value="kg-pounds">Kilograms to Pounds</option>
+      <option value="cm-inches">Centimeters to Inches</option>
+    </select>
+    <button onclick="convertUnit()">Convert</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function convertUnit() {
+      const value = parseFloat(document.getElementById("inputValue").value);
+      const type = document.getElementById("unitType").value;
+      let result;
+
+      if (isNaN(value)) {
+        result = "Please enter a valid number.";
+      } else {
+        switch (type) {
+          case "km-miles":
+            result = `${value} km = ${(value * 0.621371).toFixed(2)} miles`;
+            break;
+          case "kg-pounds":
+            result = `${value} kg = ${(value * 2.20462).toFixed(2)} pounds`;
+            break;
+          case "cm-inches":
+            result = `${value} cm = ${(value * 0.393701).toFixed(2)} inches`;
+            break;
+        }
+      }
+      document.getElementById("result").textContent = result;
+    }
+  </script>
+</body>
+</html>

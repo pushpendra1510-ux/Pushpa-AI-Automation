@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video Capture and Email</title>
+</head>
+<body>
+
+<h2>Record Video and Send via Email</h2>
+
+<input type="email" id="receiverEmail" placeholder="Recipient Email"><br><br>
+
+<video id="videoPreview" autoplay muted></video><br><br>
+
+<button onclick="startCamera()">Start Camera</button>
+<button onclick="startRecording()">Start Recording</button>
+<button onclick="stopRecording()">Stop & Send</button>
+
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  emailjs.init("YOUR_USER_ID"); // replace with your EmailJS user ID
+
+  let mediaRecorder;
+  let recordedBlobs;
+
+  async function startCamera() {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    document.getElementById('videoPreview').srcObject = stream;
+    window.stream = stream;
+  }
+
+  function startRecording() {
+    recordedBlobs = [];
+    const options = { mimeType: 'video/webm;codecs=vp9' };
+    mediaRecorder = new MediaRecorder(window.stream, options);
+
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data && event.data.size > 0) {
+        recordedBlobs.push(event.data);
+      }
+    };
+
+    mediaRecorder.start();
+    alert("Recording started...");
+  }
+
+  function stopRecording() {
+    mediaRecorder.stop();
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedBlobs, { type: 'video/webm' });
+      const file = new File([blob], 'recorded_video.webm', { type: 'video/webm' });
+
+      const receiver = document.getElementById("receiverEmail").value;
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("to_email", receiver);
+
+      emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", formData)
+        .then(() => alert("Email sent with video!"))
+        .catch(error => console.error("Failed to send:", error));
+    };
+  }
+</script>
+
+</body>
+</html>

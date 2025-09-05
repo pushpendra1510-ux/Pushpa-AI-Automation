@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Interactive Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    #message {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 10px;
+    }
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Simple Interactive Web App</h2>
+
+  <!-- Step 1: Ask for user name and greet -->
+  <script>
+    const userName = prompt("What is your name?");
+    alert("Hello, " + userName + "!");
+  </script>
+
+  <!-- Step 2: Update content using getElementById -->
+  <p id="message">This will be changed...</p>
+  <script>
+    document.getElementById("message").innerText = "JavaScript is Awesome!";
+  </script>
+
+  <!-- Step 3: Input and button to interact without reload -->
+  <input type="text" id="userInput" placeholder="Type something..." />
+  <button id="showBtn">Show Input</button>
+
+  <!-- Display result -->
+  <div id="result"></div>
+
+  <script>
+    // Step 4: Event listener to display input value
+    const button = document.getElementById("showBtn");
+    const inputBox = document.getElementById("userInput");
+    const resultDiv = document.getElementById("result");
+
+    button.addEventListener("click", () => {
+      const value = inputBox.value.trim();
+      if (value !== "") {
+        resultDiv.innerText = "You typed: " + value;
+      } else {
+        resultDiv.innerText = "Please enter something!";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Read Last Gmail Email</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/api.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 40px;
+      text-align: center;
+    }
+    #emailInfo {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-top: 30px;
+      display: none;
+    }
+    button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3367d6;
+    }
+  </style>
+</head>
+<body>
+<h2> Read Your Last Gmail Email</h2>
+<button onclick="authenticate().then(loadClient)">Sign In & Load Email</button>
+<div id="emailInfo">
+  <h3>Last Email</h3>
+  <p><strong>From:</strong> <span id="from"></span></p>
+  <p><strong>Subject:</strong> <span id="subject"></span></p>
+  <p><strong>Snippet:</strong> <span id="snippet"></span></p>
+</div>
+<script>
+  const CLIENT_ID = "YOUR_CLIENT_ID_HERE";
+  const API_KEY = "YOUR_API_KEY_HERE";
+  const DISCOVERY_DOC = "https://www.googleapis.com/discovery/v1/apis/gmail/v1/rest";
+  const SCOPES = "https://www.googleapis.com/auth/gmail.readonly";
+  function authenticate() {
+    return gapi.auth2.getAuthInstance()
+      .signIn({ scope: SCOPES })
+      .then(() => console.log("Signed in"))
+      .catch(err => console.error("Error signing in", err));
+  }
+  function loadClient() {
+    gapi.client.setApiKey(API_KEY);
+    return gapi.client.load(DISCOVERY_DOC).then(fetchLatestEmail);
+  }
+  function fetchLatestEmail() {
+    gapi.client.gmail.users.messages.list({
+      userId: 'me',
+      maxResults: 1
+    }).then(response => {
+      const msgId = response.result.messages[0].id;
+      return gapi.client.gmail.users.messages.get({
+        userId: 'me',
+        id: msgId
+      });
+    }).then(email => {
+      const headers = email.result.payload.headers;
+      const from = headers.find(h => h.name === "From")?.value;
+      const subject = headers.find(h => h.name === "Subject")?.value;
+      const snippet = email.result.snippet;
+      document.getElementById("from").textContent = from || "Unknown";
+      document.getElementById("subject").textContent = subject || "No Subject";
+      document.getElementById("snippet").textContent = snippet || "";
+      document.getElementById("emailInfo").style.display = "block";
+    });
+  }
+  gapi.load("client:auth2", () => {
+    gapi.auth2.init({ client_id: CLIENT_ID });
+  });
+</script>
+</body>
+</html>

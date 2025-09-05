@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+</head>
+<body>
+  <h2>Calculator</h2>
+  <input type="text" id="calc" placeholder="e.g., 5+3*2">
+  <button onclick="calcResult()">Calculate</button>
+  <p id="calcOut"></p>
+
+  <script>
+    function calcResult() {
+      const input = document.getElementById('calc').value;
+      try {
+        document.getElementById('calcOut').textContent = `Result: ${eval(input)}`;
+      } catch {
+        document.getElementById('calcOut').textContent = `Invalid Expression`;
+      }
+    }
+  </script>
+</body>
+</html>
